@@ -296,6 +296,97 @@ header.shadow {
     transition: 0.2s all linear;
 }
 
+.news {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 23rem;
+    max-width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 24px 24px;
+    background: var(--bg-color);
+    box-shadow: var(--box-shadow);
+    z-index: 900;
+    transform: translateX(110%);
+    visibility: hidden;
+    transition: transform 0.4s ease-in-out, visibility 0.4s;
+}
+
+.news.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.news-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 14px;
+    margin-bottom: 20px;
+    background: var(--bg-color);
+    border-bottom: 2px solid var(--second-color);
+    z-index: 1;
+}
+
+.news-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+#news-close {
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+#news-close:hover {
+    color: var(--main-color);
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.information {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--second-color);
+}
+
+.information:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.information img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    display: block;
+}
+
+.information h3 {
+    font-size: 1.05rem;
+    margin: 12px 0 8px;
+}
+
+.information p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.information .btn {
+    display: inline-block;
+    padding: 8px 24px;
+    font-size: 0.9rem;
+}
+
 footer #help {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, auto));
